@@ -15,13 +15,31 @@ small{display:block;margin-top:32px;font-size:1rem;opacity:.85}
 </style>
 </head>
 <body>
+<script>
+// ===== CHANGE ONLY THE WORDS AND COLOURS BETWEEN THE QUOTES =====
+const MY = {
+  title: "For you 🌷",
+  message: "Some people make ordinary days feel a little brighter. You are one of them.",
+  hint: "Tap anywhere to grow a heart.",
+  topColor: "#d6457a",
+  middleColor: "#ec6f9c",
+  bottomColor: "#f8a5c2",
+  heartColor: "#7b3f00",
+  heart: "♥"
+};
+// ================================================================
+</script>
 <canvas id="c" aria-hidden="true"></canvas>
 <main>
 <h1>For you 🌷</h1>
-<p>Hey! Shasuu "You owe me. I've been smiling at my phone like an idiot." </p>
+<p>Hey! Shasuu You owe me. I've been smiling at my phone like an idiot.This is idoit's style small message for you. </p>
 <small>Tap anywhere to grow a heart.</small>
 </main>
 <script>
+document.querySelector('h1').textContent=MY.title;
+document.querySelector('p').textContent=MY.message;
+document.querySelector('small').textContent=MY.hint;
+document.body.style.background=`linear-gradient(${MY.topColor},${MY.middleColor} 70%,${MY.bottomColor}) fixed`;
 const c=document.getElementById('c'),x=c.getContext('2d');
 let W,H,hearts=[];
 const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};
@@ -33,8 +51,8 @@ c.onpointerdown=e=>{for(let i=0;i<6;i++)add(e.clientX+Math.random()*50-25,e.clie
   x.clearRect(0,0,W,H);
   for(const h of hearts){
     h.y-=h.v;h.a+=.02;if(h.y<-30)h.y=H+30;
-    x.font=h.s+'px serif';x.fillStyle='#ffb3c1';
-    x.fillText('♥',h.X+Math.sin(h.a)*12,h.y);
+    x.font=h.s+'px serif';x.fillStyle=MY.heartColor;
+    x.fillText(MY.heart,h.X+Math.sin(h.a)*12,h.y);
   }
   requestAnimationFrame(draw);
 })();
