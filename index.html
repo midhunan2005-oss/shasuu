@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For you</title>
+<style>
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:linear-gradient(#171a4a,#6b3f78 70%,#e58b88);color:#fff;font-family:Georgia,serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+main{position:relative;pointer-events:none;padding:18vh 24px 0;text-shadow:0 2px 12px #0008}
+h1{font-weight:400;font-size:clamp(2rem,9vw,3.5rem);margin:0 0 16px}
+p{font-size:1.15rem;line-height:1.7;max-width:28em;margin:auto}
+small{display:block;margin-top:32px;font-size:1rem;opacity:.85}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<h1>For you 🌷</h1>
+<p>Hey! Shasuu "You owe me. I've been smiling at my phone like an idiot." </p>
+<small>Tap anywhere to grow a heart.</small>
+</main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+let W,H,hearts=[];
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};
+addEventListener('resize',size);size();
+const add=(X,y,s)=>{hearts.push({X,y,s,v:.3+Math.random()*.6,a:Math.random()*7});if(hearts.length>120)hearts.shift()};
+for(let i=0;i<25;i++)add(Math.random()*W,Math.random()*H,10+Math.random()*14);
+c.onpointerdown=e=>{for(let i=0;i<6;i++)add(e.clientX+Math.random()*50-25,e.clientY+Math.random()*50-25,16+Math.random()*18)};
+(function draw(){
+  x.clearRect(0,0,W,H);
+  for(const h of hearts){
+    h.y-=h.v;h.a+=.02;if(h.y<-30)h.y=H+30;
+    x.font=h.s+'px serif';x.fillStyle='#ffb3c1';
+    x.fillText('♥',h.X+Math.sin(h.a)*12,h.y);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
